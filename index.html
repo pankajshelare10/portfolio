@@ -11,11 +11,48 @@
     *{
         margin: 0;
         padding: 0;
+        box-sizing: border-box;
     }
 
     body{
-        font-family: ''Arial;
+        font-family: 'Arial', sans-serif;
         box-sizing: border-box;
+        overflow-x: hidden;
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+        background: none;
+        border: none;
+        font-size: 24px;
+        color: white;
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        z-index: 200;
+    }
+
+    .hamburger span {
+        width: 25px;
+        height: 3px;
+        background-color: rgb(240, 8, 28);
+        transition: all 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(8px, 8px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
     }
 
     .dashboard{
@@ -27,24 +64,28 @@
         left: 0;
         top: 0;
         padding: 30px 20px;
-          animation: fadeUp 0.5s ease;
+        animation: fadeUp 0.5s ease;
+        overflow-y: auto;
+        transition: left 0.3s ease;
     }
-        
 
-        @keyframes fadeUp{
-            from{
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to{
-                opacity: 1;
-                transform: translateY(0);
-            }
+    .dashboard.active {
+        left: 0;
+    }
+
+    @keyframes fadeUp{
+        from{
+            opacity: 0;
+            transform: translateY(20px);
         }
-
+        to{
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
 
     .portfolio{
-        font-size: 30px;
+        font-size: 28px;
         font-weight: 600;
         font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
         text-align: center;
@@ -68,7 +109,8 @@
     
     .main{
         margin-left: 250px;
-        width:calc(100%-250px);
+        width: calc(100% - 250px);
+        overflow-x: hidden;
     }
 
     section{
@@ -203,14 +245,19 @@
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 25px;
+        width: 100%;
     }
 
     .project-card{
         background:linear-gradient(135deg, #0d47a1, #3083a7);
         padding: 20px;
         border-radius: 10px;
-        box-shadow: 0 40x 10px rgba(0,0,0,0.6);
-        transition: transform 0.4s ease ;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+        transition: transform 0.4s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
     }
 
     .project-card h3{
@@ -226,6 +273,7 @@
 
     .project-card p{
         text-align: center;
+        font-size: 14px;
     }
 
 
@@ -234,10 +282,10 @@
     }
 
     .project-card img{
-        width: 200px;
-        height: 200px;
+        width: 180px;
+        height: 180px;
         object-fit: cover;
-        margin: 30px;
+        margin: 15px 0;
         border-radius: 5px;
         transition: transform 0.4s ease-in-out;
     }
@@ -250,15 +298,15 @@
         color: #0d47a1;
         text-decoration: none;
         font-weight: 600;
-        display: inline-block;
+        display: block;
         border: none;
         border-radius: 5px;
         background: #ffcc00;
-        padding: 10px 5px;
+        padding: 10px 20px;
         text-align: center;
-        margin-left: 80px;
-        margin-top: 20px;
-        align-items: center;
+        margin-top: 15px;
+        width: 100%;
+        max-width: 150px;
     }
 
     .project-card a:hover{
@@ -270,26 +318,35 @@
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 30px;
+        width: 100%;
     }
 
     .contact-card {
-                background:linear-gradient(135deg, #0d47a1, #e4e6e7);
+        background:linear-gradient(135deg, #0d47a1, #e4e6e7);
         padding: 20px;
         border-radius: 10px;
-        box-shadow: 0 40x 10px rgba(0,0,0,0.6);
-        transition: transform 0.4s ease ;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+        transition: transform 0.4s ease;
+        text-align: center;
     }
 
     .contact-card b{
-        
         font-size: 25px;
         text-align: center;
         color: #03193a;
-        margin-left: 50px;
-         margin-top: -40px;
+        display: block;
+        margin-top: 10px;
     }
 
-       .contact-card p{
+    .contact-card p{
+        font-size: 20px;
+        text-align: center;
+        color: #03193a;
+        margin-top: 10px;
+    }
+
+    
+    .contact-card a{
         font-size: 20px;
         text-align: center;
         color: #03193a;
@@ -323,9 +380,10 @@
     #contact input, #contact textarea{
         width: 90%;
         padding: 12px;
-        margin:10px 0;
+        margin:10px auto;
         border: 1px solid #3c1ab9;
         border-radius: 6px;
+        display: block;
     }
 
     #contact button{
@@ -337,15 +395,335 @@
         cursor: pointer;
         width: 180px;
         margin-left: 200px;
-        align-items: center;
+        margin-top: 20px;
     }
 
+    /* Mobile View (max-width: 768px) */
+    @media (max-width: 768px) {
+        .hamburger {
+            display: flex;
+        }
+
+        .dashboard {
+            width: 100%;
+            height: auto;
+            position: fixed;
+            left: -100%;
+            top: 50px;
+            flex-direction: column;
+            background-color: #0d47a1;
+            text-align: center;
+            transition: 0.3s;
+            padding: 20px 0;
+            z-index: 150;
+        }
+
+        .dashboard.active {
+            left: 0;
+        }
+
+        .main {
+            margin-left: 0;
+            width: 100%;
+            padding: 0;
+            margin-top: 60px;
+        }
+
+        section {
+            padding: 40px 20px;
+        }
+
+        .portfolio {
+            font-size: 24px;
+        }
+
+        nav a {
+            font-size: 18px;
+            padding: 10px 0;
+            margin-top: 15px;
+        }
+
+        #home {
+            padding: 40px 20px;
+            gap: 20px;
+            flex-direction: column;
+            min-height: auto;
+        }
+
+        .home h2 {
+            font-size: 36px;
+        }
+
+        .home h4 {
+            font-size: 24px;
+        }
+
+        .home-img img {
+            width: 250px;
+            height: 250px;
+        }
+
+        .skills-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .project-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .project-card {
+            width: 100%;
+            padding: 15px;
+        }
+
+        .project-card h3 {
+            font-size: 1.2rem;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: auto;
+            margin: 10px 0;
+        }
+
+        .project-card a {
+            width: 100%;
+            max-width: none;
+            padding: 10px 15px;
+            margin-top: 15px;
+        }
+
+        .contact-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        #contact form {
+            margin-left: 0;
+            margin-top: 20px;
+            max-width: 100%;
+            height: auto;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(13, 32, 114, 0.3);
+        }
+
+        #contact input, #contact textarea {
+            width: 100%;
+            margin-left: 0;
+            padding: 12px;
+        }
+
+        #contact button {
+            margin-left: 0;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        section h1 {
+            font-size: 2rem;
+        }
+
+        #home p {
+            font-size: 20px;
+        }
+
+        #home h5 {
+            font-size: 16px;
+        }
+    }
+
+    /* Tablet View (769px to 1024px) */
+    @media (min-width: 769px) and (max-width: 1024px) {
+        .hamburger {
+            display: flex;
+        }
+
+        .dashboard {
+            width: 100%;
+            height: auto;
+            position: fixed;
+            left: -100%;
+            top: 50px;
+            flex-direction: column;
+            background-color: #0d47a1;
+            text-align: center;
+            transition: 0.3s;
+            padding: 20px 0;
+            z-index: 150;
+        }
+
+        .dashboard.active {
+            left: 0;
+        }
+
+        .main {
+            margin-left: 0;
+            width: 100%;
+            padding: 0;
+            margin-top: 60px;
+        }
+
+        section {
+            padding: 50px 30px;
+        }
+
+        .portfolio {
+            font-size: 26px;
+        }
+
+        nav a {
+            font-size: 18px;
+            padding: 10px 0;
+            margin-top: 15px;
+        }
+
+        #home {
+            padding: 50px 30px;
+            gap: 30px;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .home h2 {
+            font-size: 40px;
+        }
+
+        .home h4 {
+            font-size: 26px;
+        }
+
+        #home h5 {
+            font-size: 18px;
+        }
+
+        .home-img img {
+            width: 300px;
+            height: 300px;
+        }
+
+        .skills-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .project-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .project-card {
+            width: 100%;
+            padding: 15px;
+            overflow: hidden;
+        }
+
+        .project-card h3 {
+            font-size: 1.3rem;
+        }
+
+        .project-card p {
+            font-size: 14px;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: auto;
+            margin: 10px 0;
+            max-width: 200px;
+        }
+
+        .project-card a {
+            width: 100%;
+            max-width: 160px;
+            padding: 10px 15px;
+            margin-top: 15px;
+        }
+
+        .contact-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        #contact form {
+            margin-left: 0;
+            margin-top: 20px;
+            max-width: 100%;
+            height: auto;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(13, 32, 114, 0.3);
+            border: 2px solid rgb(44, 44, 184);
+        }
+
+        #contact input, #contact textarea {
+            width: 100%;
+            margin: 10px 0;
+            padding: 12px;
+        }
+
+        #contact button {
+            margin-left: 0;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        section h1 {
+            font-size: 2.2rem;
+        }
+
+        #home p {
+            font-size: 24px;
+        }
+    }
+
+    /* Desktop View (1025px and above) */
+    @media (min-width: 1025px) {
+        .hamburger {
+            display: none;
+        }
+
+        .dashboard {
+            position: fixed;
+            left: 0;
+            width: 240px;
+            height: 100vh;
+        }
+
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+        }
+
+        .project-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .project-card a {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #contact form {
+            margin-left: 240px;
+        }
+
+        #contact button {
+            margin-left: 200px;
+        }
+    }
 
 </style>
 <body>
+    <!--Hamburger Menu Button -->
+    <button class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
     <!--dashboard -->
 
-<div class="dashboard">
+<div class="dashboard" id="dashboard">
     <div class="portfolio">
       <h1>Portfolio</h1>
    </div>
@@ -354,7 +732,7 @@
     <a href="#skills">SKILLS</a>
     <a href="#projects">PROJECTS</a>
     <a href="#contact">CONTACT</a>
-    <a href="Resume.pdf" download>RESUME</a>
+    <a href="#home" download>RESUME</a>
    </nav>
   
 </div>
@@ -379,8 +757,11 @@
         <a href="https://github.com/pankajshelare10" target="_blank"><i class="fab fa-github"></i>@pankajshelare10</a>
         <br>
         <a href="mailto:pankajshelare32@gmail.com" target="_blank"><i class="fa fa-envelope"></i>pankajshelare32@gmail.com</a>
+        <br>
+        <a href="www.linkedin.com/in/pankaj-shelare-4127a7274" target="_blank"><i class="fab fa-linkedin-in"></i>pankaj_shelare</a>
     </div>
             <a href="#projects" class="btn">View My Work</a>
+             <a href="Resume.pdf" class="btn" download>RESUME</a>
         </div>
 
         <div class="home-img">
@@ -530,23 +911,44 @@
                     <p>+91 8329846804</p>
                 </div>
 
+                 <div class="contact-card">
+                    <img src="phone call icon.jpg">
+                    <b>Address:</b>
+                    <p>Nagpur, Maharashtra -440037</p>
+                </div>
+
+                  <div class="contact-card">
+                    <img src="phone call icon.jpg">
+                    <b>LinkedIn:</b>
+                    <p><a href="www.linkedin.com/in/pankaj-shelare-4127a7274">www.linkedin.com/in/pankaj-shelare-4127a7274</a></p>
+                </div>
+
+
+
             </div>
-
-            <form>
-                <h2> CONTACT FORM </h2>
-
-                <label for="name" name="name">Name:</label>
-                <input type="text" placeholder="Enter Your Name" required>
-                  <label for="email" name="name">Email:</label>
-                <input type="email" placeholder="Enter Your Email" required>
-                  <label for="messgae" name="message">Message:</label>
-                <textarea rows="4" placeholder="Enter Your Message" required></textarea>
-                <button type="submit">Send Message</button>
-                
-            </form>
     </section>
 
 </div>
+
+<!-- Hamburger Menu Script -->
+<script>
+    const hamburger = document.getElementById('hamburger');
+    const dashboard = document.getElementById('dashboard');
+    const navLinks = dashboard.querySelectorAll('a');
+
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        dashboard.classList.toggle('active');
+    });
+
+    // Close menu when a link is clicked
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            dashboard.classList.remove('active');
+        });
+    });
+</script>
 
 </body>
 </html>
